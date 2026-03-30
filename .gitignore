@@ -1,0 +1,83 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.production.local
+.env.development.local
+.env.test.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+logs/
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw[op]
+*.swp
+*.swo
+*~
+.project
+.classpath
+.c9/
+*.launch
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+.nuxt/
+coverage/
+
+# Temp files
+tmp/
+temp/
+*.tmp
+.cache/
+
+# OS specific
+.AppleDouble
+.LSOverride
+*.cer
+*.key
+
+# Database backups
+backups/
+*.sql.bak
+
+# Deployment
+.vercel
+.netlify
+.env.production
+
+# Other
+.DS_Store
+node_modules
+npm-debug.log
+.git
+*.pem

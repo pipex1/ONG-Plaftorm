@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación - ONG Platform</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        /* Estilos adicionales para docs */
+        .docs-nav {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .docs-nav a {
+            padding: 0.5rem 1rem;
+            background: var(--gray-100);
+            border-radius: 6px;
+            text-decoration: none;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .docs-nav a:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        code {
+            background: var(--gray-100);
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background: var(--gray-900);
+            color: #e0e0e0;
+            padding: 1rem;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+        
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container flex-between">
+            <div class="logo">📚 Documentación ONG Platform</div>
+            <ul class="nav-links">
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/login">Acceso</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="margin: 3rem auto; max-width: 900px;">
+        <h1>📖 Documentación de ONG Platform</h1>
+
+        <div class="docs-nav">
+            <a href="#inicio-rapido">Inicio Rápido</a>
+            <a href="#estructura">Estructura</a>
+            <a href="#seguridad">Seguridad</a>
+            <a href="#deploy">Despliegue</a>
+            <a href="#api">API</a>
+            <a href="#faq">FAQ</a>
+        </div>
+
+        <!-- INICIO RÁPIDO -->
+        <section id="inicio-rapido" class="card">
+            <h2>🚀 Inicio Rápido</h2>
+
+            <h3>1. Instalar Dependencias</h3>
+            <pre><code>npm install</code></pre>
+
+            <h3>2. Crear Base de Datos</h3>
+            <pre><code>mysql -u root -p &lt; database/schema.sql</code></pre>
+
+            <h3>3. Configurar Variables (.env)</h3>
+            <p>El archivo .env ya está configurado. Solo cambiar:</p>
+            <pre><code>DB_PASSWORD=tu_contraseña_mysql
+JWT_SECRET=tu_jwt_secret</code></pre>
+
+            <h3>4. Iniciar Servidor</h3>
+            <pre><code>npm run dev    # Desarrollo con auto-reload
+npm start      # Producción</code></pre>
+
+            <h3>5. Acceder</h3>
+            <p>Abrir: <strong>http://localhost:3000</strong></p>
+        </section>
+
+        <!-- ESTRUCTURA -->
+        <section id="estructura" class="card">
+            <h2>📁 Estructura del Proyecto</h2>
+
+            <pre><code>ONG-Platform/
+├── server/          # Backend Node.js + Express
+│   ├── config/      # Configuración
+│   ├── middleware/  # Autenticación JWT
+│   └── routes/      # Endpoints API
+├── public/          # Frontend (HTML + CSS + JS)
+├── database/        # Scripts SQL
+├── QUICKSTART.md    # Guía de inicio
+├── SECURITY.md      # Seguridad y producción
+├── DEPLOY.md        # Despliegue
+├── GIT_GITHUB.md    # Git y GitHub
+└── README.md        # Documentación completa</code></pre>
+        </section>
+
+        <!-- SEGURIDAD -->
+        <section id="seguridad" class="card">
+            <h2>🔐 Seguridad</h2>
+
+            <h3>Requisitos de Contraseña</h3>
+            <ul>
+                <li>Mínimo 8 caracteres</li>
+                <li>Una mayúscula (A-Z)</li>
+                <li>Una minúscula (a-z)</li>
+                <li>Un número (0-9) o carácter especial (!@#$%^&*)</li>
+            </ul>
+
+            <h3>Credenciales Predeterminadas</h3>
+            <p><strong>Admin:</strong></p>
+            <ul>
+                <li>Email: <code>admin@fundacion.com</code></li>
+                <li>Contraseña: <code>AdminPassword123!</code></li>
+                <li>⚠️ Cambiar en producción</li>
+            </ul>
+
+            <h3>Cambiar JWT Secret</h3>
+            <pre><code>node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"</code></pre>
+
+            <p>Copiar resultado en .env:</p>
+            <pre><code>JWT_SECRET=resultado_del_comando_anterior</code></pre>
+        </section>
+
+        <!-- DESPLIEGUE -->
+        <section id="deploy" class="card">
+            <h2>🚢 Despliegue</h2>
+
+            <h3>Plataformas Recomendadas</h3>
+            <table style="width: 100%; margin-top: 1rem;">
+                <thead>
+                    <tr>
+                        <th>Plataforma</th>
+                        <th>Dificultad</th>
+                        <th>Precio</th>
+                        <th>Recomendación</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Railway</strong></td>
+                        <td>⭐ Muy Fácil</td>
+                        <td>$5-10/mes</td>
+                        <td>✅ MEJOR</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Heroku</strong></td>
+                        <td>⭐ Fácil</td>
+                        <td>$7-50/mes</td>
+                        <td>✅ Estable</td>
+                    </tr>
+                    <tr>
+                        <td><strong>DigitalOcean</strong></td>
+                        <td>⭐⭐ Medio</td>
+                        <td>$4-20/mes</td>
+                        <td>✅ Escalable</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Railway (Recomendado)</h3>
+            <pre><code>npm install -g @railway/cli
+railway login
+railway init
+railway variables  # Configurar variables
+railway up</code></pre>
+        </section>
+
+        <!-- API -->
+        <section id="api" class="card">
+            <h2>🔌 API Endpoints</h2>
+
+            <h3>Autenticación</h3>
+            <pre><code>POST /api/auth/register
+POST /api/auth/login
+POST /api/auth/admin-login</code></pre>
+
+            <h3>Público</h3>
+            <pre><code>GET /api/public/info</code></pre>
+
+            <h3>Donaciones</h3>
+            <pre><code>POST   /api/donations/crear
+GET    /api/donations/mis-donaciones  (autenticado)</code></pre>
+
+            <h3>Administración</h3>
+            <pre><code>GET    /api/admin/donaciones
+PUT    /api/admin/donaciones/:id/verificar
+GET    /api/admin/contenido
+PUT    /api/admin/contenido/:seccion</code></pre>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="card">
+            <h2>❓ Preguntas Frecuentes</h2>
+
+            <h3>¿Cómo cambio la información de la fundación?</h3>
+            <p>
+                Ir a <code>/admin-login</code> → Acceder con admin → Tab "Contenido"
+            </p>
+
+            <h3>¿Cómo verifico una donación?</h3>
+            <p>
+                Panel admin → Donaciones → Click "Verificar" → Seleccionar estado
+            </p>
+
+            <h3>¿Puedo usar otra base de datos?</h3>
+            <p>
+                Sí, editar <code>server/config/database.js</code> para PostgreSQL, MongoDB, etc.
+            </p>
+
+            <h3>¿Cómo agregosapostropheo 2FA?</h3>
+            <p>
+                Ver SECURITY.md para instrucciones sobre autenticación de dos factores.
+            </p>
+
+            <h3>¿Qué pasa con los datos?</h3>
+            <p>
+                Todo se guarda en MySQL. Hacer backups regulares en producción.
+            </p>
+        </section>
+
+        <!-- LINKS ÚTILES -->
+        <section class="card">
+            <h2>🔗 Links Útiles</h2>
+            <ul>
+                <li><a href="https://nodejs.org/en/docs/" target="_blank">Node.js Documentation</a></li>
+                <li><a href="https://expressjs.com/" target="_blank">Express Framework</a></li>
+                <li><a href="https://dev.mysql.com/doc/" target="_blank">MySQL Documentation</a></li>
+                <li><a href="https://github.com" target="_blank">GitHub</a></li>
+                <li><a href="https://railway.app" target="_blank">Railway.app</a></li>
+                <li><a href="https://www.heroku.com/" target="_blank">Heroku</a></li>
+            </ul>
+        </section>
+
+        <!-- SOPORTE -->
+        <section class="card">
+            <h2>📞 Soporte</h2>
+            <p>
+                Para reportar bugs o sugerir mejoras:
+            </p>
+            <ol>
+                <li>Crear un issue en GitHub</li>
+                <li>Describir el problema detalladamente</li>
+                <li>Incluir pasos para reproducir</li>
+                <li>Agregar logs y screenshots si es posible</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer style="margin-top: 4rem;">
+        <div class="container footer-bottom" style="padding: 2rem 0;">
+            <p>&copy; 2024 ONG Platform. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

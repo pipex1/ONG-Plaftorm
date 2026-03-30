@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrativo - Fundación Esperanza</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .tab-btn {
+            padding: 1rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .edit-form {
+            display: none;
+        }
+
+        .edit-form.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container flex-between">
+            <div class="logo">🌟 Fundación Esperanza</div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <span id="adminName" style="color: white;"></span>
+                <button onclick="logout()" class="btn btn-outline" style="border-color: white; color: white;">Cerrar Sesión</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container" style="margin: 2rem auto;">
+        <h1>📊 Panel Administrativo</h1>
+
+        <!-- ESTADÍSTICAS -->
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="totalDonations">-</div>
+                <div class="stat-label">Donaciones Totales</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalAmount">-</div>
+                <div class="stat-label">Monto Total</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="verifiedDonations">-</div>
+                <div class="stat-label">Verificadas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="pendingDonations">-</div>
+                <div class="stat-label">Pendientes</div>
+            </div>
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('donations')">💝 Donaciones</button>
+            <button class="tab-btn" onclick="switchTab('content')">✏️ Contenido</button>
+            <button class="tab-btn" onclick="switchTab('settings')">⚙️ Configuración</button>
+        </div>
+
+        <!-- TAB: DONACIONES -->
+        <div id="donations" class="tab-content active">
+            <div class="card">
+                <h2>Gestión de Donaciones</h2>
+                <div style="overflow-x: auto;">
+                    <table id="donationsTable">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Correo</th>
+                                <th>Monto</th>
+                                <th>Estado</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="donationsBody">
+                            <tr><td colspan="6" style="text-align: center;">Cargando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: VERIFICAR DONACIÓN -->
+        <div id="verifyModal" class="modal">
+            <div class="modal-content">
+                <h3 style="margin-bottom: 1rem;">Verificar Donación</h3>
+                <form id="verifyForm">
+                    <div class="form-group">
+                        <label for="verify-estado">Estado</label>
+                        <select id="verify-estado" name="estado" required>
+                            <option value="verificado">Verificado</option>
+                            <option value="rechazado">Rechazado</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="verify-referencia">Referencia de Transacción (opcional)</label>
+                        <input type="text" id="verify-referencia" name="referencia">
+                    </div>
+                    <div class="form-group">
+                        <label for="verify-notas">Notas (opcional)</label>
+                        <textarea id="verify-notas" name="notas"></textarea>
+                    </div>
+                    <div style="display: flex; gap: 1rem;">
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('verifyModal')">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- TAB: CONTENIDO -->
+        <div id="content" class="tab-content">
+            <div class="card">
+                <h2>Editar Contenido del Sitio</h2>
+                <div style="margin-bottom: 1.5rem;">
+                    <button class="btn btn-secondary btn-small" onclick="toggleEdit('mision')">Editar Misión</button>
+                    <button class="btn btn-secondary btn-small" onclick="toggleEdit('vision')">Editar Visión</button>
+                    <button class="btn btn-secondary btn-small" onclick="toggleEdit('quienes_somos')">Editar Quiénes Somos</button>
+                    <button class="btn btn-secondary btn-small" onclick="toggleEdit('servicios')">Editar Servicios</button>
+                    <button class="btn btn-secondary btn-small" onclick="toggleEdit('resultados')">Editar Resultados</button>
+                </div>
+
+                <!-- MISIÓN -->
+                <div>
+                    <h3>Misión<span onclick="toggleEdit('mision')" style="cursor: pointer; float: right; color: var(--primary); font-size: 0.875rem;">Editar</span></h3>
+                    <p id="content-view-mision" class="content-view-mision"></p>
+                    <form id="form-mision" class="edit-form">
+                        <textarea id="input-mision" class="form-control" style="width: 100%; min-height: 100px; padding: 0.75rem; border: 1px solid var(--gray-300); border-radius: 6px;"></textarea>
+                        <div style="margin-top: 1rem;">
+                            <button type="submit" class="btn btn-primary btn-small">Guardar</button>
+                            <button type="button" class="btn btn-secondary btn-small" onclick="toggleEdit('mision')">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- VISIÓN -->
+                <div style="margin-top: 2rem;">
+                    <h3>Visión<span onclick="toggleEdit('vision')" style="cursor: pointer; float: right; color: var(--primary); font-size: 0.875rem;">Editar</span></h3>
+                    <p id="content-view-vision" class="content-view-vision"></p>
+                    <form id="form-vision" class="edit-form">
+                        <textarea id="input-vision" class="form-control" style="width: 100%; min-height: 100px; padding: 0.75rem; border: 1px solid var(--gray-300); border-radius: 6px;"></textarea>
+                        <div style="margin-top: 1rem;">
+                            <button type="submit" class="btn btn-primary btn-small">Guardar</button>
+                            <button type="button" class="btn btn-secondary btn-small" onclick="toggleEdit('vision')">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- QUIÉNES SOMOS -->
+                <div style="margin-top: 2rem;">
+                    <h3>Quiénes Somos<span onclick="toggleEdit('quienes_somos')" style="cursor: pointer; float: right; color: var(--primary); font-size: 0.875rem;">Editar</span></h3>
+                    <p id="content-view-quienes_somos" class="content-view-quienes_somos"></p>
+                    <form id="form-quienes_somos" class="edit-form">
+                        <textarea id="input-quienes_somos" class="form-control" style="width: 100%; min-height: 100px; padding: 0.75rem; border: 1px solid var(--gray-300); border-radius: 6px;"></textarea>
+                        <div style="margin-top: 1rem;">
+                            <button type="submit" class="btn btn-primary btn-small">Guardar</button>
+                            <button type="button" class="btn btn-secondary btn-small" onclick="toggleEdit('quienes_somos')">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- SERVICIOS -->
+                <div style="margin-top: 2rem;">
+                    <h3>Servicios<span onclick="toggleEdit('servicios')" style="cursor: pointer; float: right; color: var(--primary); font-size: 0.875rem;">Editar</span></h3>
+                    <div id="content-view-servicios" class="content-view-servicios"></div>
+                    <form id="form-servicios" class="edit-form">
+                        <textarea id="input-servicios" class="form-control" style="width: 100%; min-height: 150px; padding: 0.75rem; border: 1px solid var(--gray-300); border-radius: 6px; font-family: monospace;"></textarea>
+                        <p style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--gray-600);">Puedes usar HTML (ej: &lt;ul&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ul&gt;)</p>
+                        <div style="margin-top: 1rem;">
+                            <button type="submit" class="btn btn-primary btn-small">Guardar</button>
+                            <button type="button" class="btn btn-secondary btn-small" onclick="toggleEdit('servicios')">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- RESULTADOS -->
+                <div style="margin-top: 2rem;">
+                    <h3>Resultados<span onclick="toggleEdit('resultados')" style="cursor: pointer; float: right; color: var(--primary); font-size: 0.875rem;">Editar</span></h3>
+                    <div id="content-view-resultados" class="content-view-resultados"></div>
+                    <form id="form-resultados" class="edit-form">
+                        <textarea id="input-resultados" class="form-control" style="width: 100%; min-height: 150px; padding: 0.75rem; border: 1px solid var(--gray-300); border-radius: 6px; font-family: monospace;"></textarea>
+                        <p style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--gray-600);">Puedes usar HTML (ej: &lt;ul&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ul&gt;)</p>
+                        <div style="margin-top: 1rem;">
+                            <button type="submit" class="btn btn-primary btn-small">Guardar</button>
+                            <button type="button" class="btn btn-secondary btn-small" onclick="toggleEdit('resultados')">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: CONFIGURACIÓN -->
+        <div id="settings" class="tab-content">
+            <div class="card">
+                <h2>⚙️ Configuración</h2>
+                <p>Sistema listo para producción.</p>
+                <ul style="margin-top: 1rem;">
+                    <li>✅ Base de datos: MySQL configurada</li>
+                    <li>✅ Autenticación: JWT activado</li>
+                    <li>✅ Seguridad: Contraseñas hasheadas con bcrypt</li>
+                    <li>✅ API: Rutas protegidas implementadas</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer style="margin-top: 4rem;">
+        <div class="container footer-bottom" style="padding: 2rem 0;">
+            <p>&copy; 2024 Fundación Esperanza. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>
